@@ -107,4 +107,21 @@ public class GameController {
         return response;
     }
 
+    @DeleteMapping("/api/reviews/{id}")
+    public List<Review> deleteReview(@PathVariable int id){
+
+        for(Review delete : reviews){
+            if(delete.getId() == id) {
+                reviews.remove(delete);
+                System.out.println("Review removed completion!");
+                return reviews;
+            }
+
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Review not found!");
+
+    }
+
+
+
 }
